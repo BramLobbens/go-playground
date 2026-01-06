@@ -9,9 +9,13 @@ import (
 func main() {
 	vals := []string{"apple", "banana", "cherry", "date"}
 	ht := hashtable.NewHashTable(len(vals))
-	// for _, v := range vals {
-	// 	ht.Insert(v)
-	// }
-	ht.Insert("foo")
-	fmt.Print(ht)
+
+	ht.Insert(vals[0])
+
+	res, ok := ht.Search(vals[0])
+	if !ok {
+		fmt.Printf("Key not found\n")
+		return
+	}
+	fmt.Printf("%v\n", &res)
 }
