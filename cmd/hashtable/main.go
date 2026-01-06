@@ -8,9 +8,11 @@ import (
 
 func main() {
 	vals := []string{"apple", "banana", "cherry", "date"}
-	ht := hashtable.NewHashTable(len(vals))
+	ht := hashtable.NewHashTable(2)
 
-	ht.Insert(vals[0])
+	for _, v := range vals {
+		ht.Insert(v)
+	}
 
 	res, ok := ht.Search(vals[0])
 	if !ok {
